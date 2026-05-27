@@ -1,15 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { TicketsComponent } from './tickets/tickets';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  template: `
-    <h1>Hello, {{ title() }}</h1>
-
-    
-  `,
-  styles: [],
+  template: `<app-tickets />`,
+  imports: [TicketsComponent],
 })
-export class App {
-  protected readonly title = signal('angular-switch-block-updates');
-}
+export class App {}

@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: dark;
+  --color-page: hsl(220 18% 10%);
+  --color-surface: hsl(222 28% 15%);
+  --color-surface-muted: hsl(222 24% 19%);
+  --color-border: hsl(215 18% 32%);
+  --color-text: hsl(0 0% 100%);
+  --color-text-muted: hsl(215 16% 72%);
+  --color-accent: #007bff;
+  --color-accent-hover: #333;
+  --color-success: hsl(142 70% 45%);
+  --color-danger: hsl(0 78% 62%);
+  --shadow-card: 0 24px 80px hsl(220 40% 2% / 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  overflow-y: scroll;
+  background:
+    radial-gradient(circle at top left, hsl(212 82% 28% / 0.28), transparent 24rem),
+    var(--color-page);
+  color: var(--color-text);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  min-height: 100%;
+  margin: 0;
+  padding: 1em;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+app-root {
+  width: min(100%, 960px);
+}

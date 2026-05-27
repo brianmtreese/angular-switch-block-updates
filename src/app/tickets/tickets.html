@@ -1,0 +1,93 @@
+<section class="tickets">
+    <header class="header">
+        <p class="eyebrow">Support Queue</p>
+        <h1>Open Tickets</h1>
+        <p class="description">
+            Each ticket has a known status, and the template handles every possible
+            state intentionally.
+        </p>
+    </header>
+
+    <div class="ticket-list">
+        @for (ticket of tickets(); track ticket.id) {
+        <article class="ticket-card">
+            <div class="ticket-header">
+                <div>
+                    <p class="ticket-id">Ticket #{{ ticket.id }}</p>
+                    <h2>{{ ticket.title }}</h2>
+                </div>
+
+                @switch (ticket.status) {
+                    @case ('new') {
+                        <span class="badge active">Active</span>
+                    }
+                    @case ('in-progress') {
+                        <span class="badge active">Active</span>
+                    }
+                    @case ('resolved') {
+                        <span class="badge done">Done</span>
+                    }
+                    @case ('closed') {
+                        <span class="badge done">Done</span>
+                    }
+                    <!-- 3. -->
+                    <!-- @case ('escalated') {
+                        <span class="badge escalated">Escalated</span>
+                    } -->
+
+                    <!-- 1. -->
+                    <!-- @default never; -->
+                
+                    <!-- 5.-->
+                    <!-- @case ('new')
+                    @case ('in-progress') {
+                        <span class="badge active">Active</span>
+                    }
+                    @case ('resolved')
+                    @case ('closed') {
+                        <span class="badge done">Done</span>
+                    }
+                    @case ('escalated') {
+                        <span class="badge escalated">Escalated</span>
+                    }
+                    @default never; -->
+                }
+            </div>
+
+            <p class="customer">{{ ticket.customer }}</p>
+
+            @switch (ticket.status) {
+                @case ('new') {
+                    <p class="status-message active">
+                        This ticket is new and needs to be triaged.
+                    </p>
+                }
+                @case ('in-progress') {
+                    <p class="status-message active">
+                        Someone is actively working on this issue.
+                    </p>
+                }
+                @case ('resolved') {
+                    <p class="status-message done">
+                        The issue has been resolved and is waiting for confirmation.
+                    </p>
+                }
+                @case ('closed') {
+                    <p class="status-message done">
+                        This ticket is closed and no further action is needed.
+                    </p>
+                }
+                <!-- 4. -->
+                <!-- @case ('escalated') {
+                    <p class="status-message escalated">
+                        This ticket has been escalated to senior support.
+                    </p>
+                } -->
+
+                <!-- 2. -->
+                <!-- @default never; -->
+            }
+        </article>
+        }
+    </div>
+</section>
