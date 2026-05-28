@@ -23,6 +23,8 @@ html {
   background:
     radial-gradient(circle at top left, hsl(212 82% 28% / 0.28), transparent 24rem),
     var(--color-page);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--color-text);
 }
 
